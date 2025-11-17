@@ -87,8 +87,8 @@
       left: 50%;
       top: 52%;
       transform: translate(-50%, -50%);
-      width: min(70vw, 520px);
-      max-width: 100%;
+      width: 72%;
+      max-width: none;
       object-fit: contain;
       filter: drop-shadow(0 8px 26px rgba(0, 0, 0, 0.85)) brightness(1);
       animation: logoGlow 10s ease-in-out infinite alternate;
@@ -103,6 +103,26 @@
       object-fit: contain;
       filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.9));
       animation: sigilFloat 9s ease-in-out infinite alternate;
+    }
+
+    .horizon-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 52%;
+      height: 2px;
+      transform: translateY(-50%);
+      background: linear-gradient(to right,
+        rgba(0, 255, 255, 0),
+        rgba(0, 255, 255, 0.35) 10%,
+        rgba(205, 245, 255, 0.95) 50%,
+        rgba(0, 255, 255, 0.35) 90%,
+        rgba(0, 255, 255, 0)
+      );
+      box-shadow: 0 0 18px rgba(0, 220, 255, 0.75);
+      pointer-events: none;
+      opacity: 0.95;
+      animation: linePulse 18s ease-in-out infinite alternate;
     }
 
     .vignette {
@@ -163,6 +183,12 @@
       100% { transform: translate3d(-25px, 18px, 0); }
     }
 
+    @keyframes linePulse {
+      0% { opacity: 0.7; box-shadow: 0 0 12px rgba(0, 200, 255, 0.6); }
+      50% { opacity: 1; box-shadow: 0 0 26px rgba(0, 255, 255, 0.9); }
+      100% { opacity: 0.8; box-shadow: 0 0 16px rgba(0, 210, 255, 0.75); }
+    }
+
     @keyframes crestGlow {
       0% { filter: drop-shadow(0 16px 38px rgba(0, 180, 255, 0.45)); }
       100% { filter: drop-shadow(0 18px 60px rgba(0, 255, 204, 0.8)); }
@@ -179,7 +205,7 @@
       }
       .logotype {
         top: 50%;
-        width: 82vw;
+        width: 72%;
       }
       .sigil {
         top: 5vh;
@@ -195,9 +221,11 @@
 
     <img class="sigil" src="Individual Exports/Asset 27.png" alt="Osirus sigil" />
 
+    <div class="horizon-line"></div>
+
     <div class="crest-wrapper">
       <img class="crest" src="Individual Exports/Asset 33.png" alt="Osirus crest" />
-      <img class="logotype" src="Individual Exports/Asset 30.png" alt="OSIRUS CENTURA" />
+      <img class="logotype" src="1x/Asset 39.png" alt="OSIRUS CENTURA" />
     </div>
 
     <div class="vignette"></div>
