@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>OSIRUS CENTURA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#020713" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden; /* no scrolling */
+      background-color: #02030a;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+    }
+
+    body {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+    }
+
+    .osirus-shell {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at 30% 0%, rgba(102, 204, 255, 0.3) 0, transparent 45%),
+                  radial-gradient(circle at 80% 60%, rgba(0, 180, 200, 0.25) 0, transparent 55%),
+                  #02030a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(18px) scale(1.04);
+      filter: blur(10px);
+      animation: shellReveal 1.6s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+    }
+
+    .bg-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(1.1) contrast(1.05) brightness(0.95);
+      opacity: 0.95;
+      transform-origin: 50% 40%;
+      animation: bgDrift 40s ease-in-out infinite alternate;
+    }
+
+    .frame-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      mix-blend-mode: soft-light;
+      opacity: 0.9;
+      pointer-events: none;
+      animation: framePulse 32s ease-in-out infinite alternate;
+    }
+
+    .crest-wrapper {
+      position: relative;
+      width: min(60vw, 420px);
+      max-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 22px 55px rgba(0, 0, 0, 0.9));
+    }
+
+    .crest {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      animation: crestGlow 7s ease-in-out infinite alternate;
+    }
+
+    .logotype {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      width: min(70vw, 520px);
+      max-width: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 26px rgba(0, 0, 0, 0.85)) brightness(1);
+      animation: logoGlow 10s ease-in-out infinite alternate;
+    }
+
+    .sigil {
+      position: absolute;
+      top: 6vh;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(9vw, 68px);
+      object-fit: contain;
+      filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.9));
+      animation: sigilFloat 9s ease-in-out infinite alternate;
+    }
+
+    .vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.06) 0, transparent 45%),
+        radial-gradient(circle at 50% 55%, rgba(0, 255, 255, 0.1) 0, transparent 52%),
+        radial-gradient(circle at 15% 90%, rgba(0, 150, 200, 0.22) 0, transparent 55%),
+        radial-gradient(circle at 85% 75%, rgba(0, 120, 255, 0.18) 0, transparent 55%),
+        radial-gradient(circle at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.92) 100%);
+      mix-blend-mode: soft-light;
+      will-change: transform;
+      animation: vignetteDrift 36s ease-in-out infinite alternate;
+    }
+
+    .grain {
+      position: absolute;
+      inset: -40px;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='noStitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.19'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+      opacity: 0.4;
+      animation: grainShift 18s linear infinite alternate;
+    }
+
+    @keyframes shellReveal {
+      0% { opacity: 0; transform: translateY(18px) scale(1.04); filter: blur(10px); }
+      60% { opacity: 1; }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    @keyframes bgDrift {
+      0% { transform: translate3d(0, -2%, 0) scale(1.04); }
+      100% { transform: translate3d(0, 3%, 0) scale(1.07); }
+    }
+
+    @keyframes framePulse {
+      0% { opacity: 0.72; }
+      50% { opacity: 0.9; }
+      100% { opacity: 0.8; }
+    }
+
+    @keyframes logoGlow {
+      0% { filter: drop-shadow(0 8px 26px rgba(0, 0, 0, 0.85)) brightness(1); }
+      50% { filter: drop-shadow(0 10px 34px rgba(0, 210, 255, 0.75)) brightness(1.08); }
+      100% { filter: drop-shadow(0 9px 30px rgba(0, 160, 230, 0.7)) brightness(1.03); }
+    }
+
+    @keyframes vignetteDrift {
+      0% { transform: translate3d(-1%, -1%, 0); }
+      100% { transform: translate3d(1%, 1%, 0); }
+    }
+
+    @keyframes grainShift {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-25px, 18px, 0); }
+    }
+
+    @keyframes crestGlow {
+      0% { filter: drop-shadow(0 16px 38px rgba(0, 180, 255, 0.45)); }
+      100% { filter: drop-shadow(0 18px 60px rgba(0, 255, 204, 0.8)); }
+    }
+
+    @keyframes sigilFloat {
+      0% { transform: translateX(-50%) translateY(0); opacity: 0.96; }
+      100% { transform: translateX(-50%) translateY(-8px); opacity: 1; }
+    }
+
+    @media (max-width: 768px) {
+      .crest-wrapper {
+        width: 72vw;
+      }
+      .logotype {
+        top: 50%;
+        width: 82vw;
+      }
+      .sigil {
+        top: 5vh;
+        width: 14vw;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="osirus-shell">
+    <img class="bg-art" src="Individual Exports/Asset 35.png" alt="Nebulous Osirus background" />
+    <img class="frame-overlay" src="Individual Exports/Asset 36.png" alt="Framing overlay" />
+
+    <img class="sigil" src="Individual Exports/Asset 27.png" alt="Osirus sigil" />
+
+    <div class="crest-wrapper">
+      <img class="crest" src="Individual Exports/Asset 33.png" alt="Osirus crest" />
+      <img class="logotype" src="Individual Exports/Asset 30.png" alt="OSIRUS CENTURA" />
+    </div>
+
+    <div class="vignette"></div>
+    <div class="grain"></div>
+  </div>
+</body>
+</html>
